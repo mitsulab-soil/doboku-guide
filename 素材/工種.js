@@ -66,6 +66,10 @@ function sheet(host,ns){
  const [x,y,w,h,label,info]=charts[n],f=host.lastChild
  f.innerHTML='<div class="sheet"><div><img src="点検図版/p'+n+'.png" alt="'+label+'　原本掲載ページ"><mark></mark></div></div><div class="mini"><button>全ページを見る</button><button>赤枠を外す</button></div><figcaption>出典　国土交通省 道路局 '+ext(u+'#page='+n,name+' PDF '+n+'頁')+'　'+label+'。杜工舎が原本のページを画像化し、赤枠を重ねて部分表示。'+ext("https://www.mlit.go.jp/link.html","利用条件")+'</figcaption><div class="speak"><i></i><div><b>ゲンのポイント</b><br>'+info+'</div></div>'
  const frame=f.querySelector('.sheet'),image=frame.firstChild,mark=image.querySelector('mark')
+ const pic=image.querySelector('img')
+ const loading=document.createElement('small');loading.setAttribute('role','status');loading.textContent='原本のページを読み込んでいます…';frame.before(loading);mark.hidden=true
+ pic.onload=()=>{loading.remove();mark.hidden=false}
+ pic.onerror=()=>{loading.textContent='読み込めません。下の出典リンクから原本を開いてください。';frame.hidden=true;f.querySelector('.mini').hidden=true}
  const zoom=100/(w+4),z=1.4142*zoom
  frame.style.aspectRatio=(w+4)+' / '+((h+5)*1.4142)
  image.style.cssText='width:'+zoom*100+'%;margin-left:'+(-(x-2)*zoom)+'%;margin-top:'+(-(y-2.5)*z)+'%'

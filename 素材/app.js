@@ -62,9 +62,11 @@ function search(reset=true){
  $('more').hidden=found.length<=limit
 }
 $('search').oninput=$('chapter').onchange=()=>search();$('more').onclick=()=>{limit+=60;search(false)}
-function route(){
+function route(initial){
  view?.stop();selected=null
- let [page,arg]=decodeURIComponent(location.hash.slice(1)).split('/')
+ let routeText=''
+ try{routeText=decodeURIComponent(location.hash.slice(1))}catch{}
+ let [page,arg]=(initial===true?'map':routeText).split('/')
  if(!['map','field','law','ref','study'].includes(page))page='map'
  for(const sec of document.querySelectorAll('main>section'))sec.hidden=sec.id!==page
  scrollTo(0,0)
@@ -75,5 +77,5 @@ function route(){
  else if(page==='ref'){$('chapter').value=chapterNames[arg]?arg:'';$('search').value=chapterNames[arg]?'':arg||'';search()}
  else if(page==='field')field(sites.find(s=>s.id===arg)||sites[0])
 }
-chips();window.onhashchange=route;route()
+chips();window.onhashchange=route;route(true);if(location.hash&&location.hash!=='#map')route()
 })()
