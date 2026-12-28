@@ -826,7 +826,7 @@ window.makeTown=function makeTown(container,sites,select){
  box(14.89,.32,11.79,.49,.14,1.96,gray)
  for(let i=0;i<10;i++)boll(6.02+i*1.21,14.69,.112)
  // The adjacent district is modelled after the garden plots, tiled roofs,
- // light trucks, cherry trees and street-level details of 杜工舎’s town.
+ // light trucks, cherry trees and street-level details of mitsulab’s town.
  function cherry(x,z,h){
   cyl(x,h*.31,z,.095*h,.63*h,0x73523c)
   for(let i=0;i<7;i++){

@@ -1,4 +1,4 @@
-/* 杜工舎HPの共通ヘッダー・工房の装い・吹き出し・檜の棚・吊り札 */
+/* mitsulab HPの共通ヘッダー・工房の装い・吹き出し・檜の棚・吊り札 */
 :root{--maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--sumi:#17201b;--mori:#16211c;--kami:#e9ede7;--usu:#dde3dc;--sen:#17201b33;--hinoki:#b8722f;--akari:#ffb56b;--min:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--kaku:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif}
 .studio-head{box-sizing:border-box;position:sticky;top:0;z-index:12;display:flex;justify-content:space-between;align-items:center;height:86px;padding:0 6vw;font:14px/1.5 'Hiragino Kaku Gothic ProN',sans-serif}
 .studio-head *{box-sizing:border-box}
